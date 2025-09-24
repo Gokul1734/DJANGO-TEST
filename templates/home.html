@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Django Dynamic Data</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9;">
+
+  <h1 style="color: #4CAF50; text-align: center;">
+    Welcome, {{ context.user_name }}!
+  </h1>
+
+  <p style="font-size: 18px; text-align: center;">
+    Today's date is <strong>{{ context.current_date }}</strong>.
+  </p>
+
+  <hr style="margin: 20px 0;">
+  <h2 style="color: #333;">Available Destinations</h2>
+  <div style = "display : flex;justify-content : space-evenly">
+  {% for dest in dests %}
+  <div>
+      <h2>{{dest.name}}</h2>
+      <p>{{dest.desc}}</p>
+      <p>Price: ${{dest.price}}</p>
+      <img src="{{dest.img.url}}" alt="{{dest.name}}" style="width:300px; height:200px;">
+   </div>
+   {% endfor %}
+   </div>
+
+  <div style="margin-top: 30px; padding: 10px; border: 1px solid #ccc; background-color: #fff;">
+    <h3 style="color: #555;">Custom Message</h3>
+    <p style="font-size: 16px;">{{ message }}</p>
+  </div>
+
+</body>
+</html>
